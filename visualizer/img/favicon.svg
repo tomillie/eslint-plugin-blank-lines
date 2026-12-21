@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+    <rect width="1254" height="1254" fill="#233b32" rx="118" />
+    <rect width="908.6" height="263.6" x="119" y="103" fill="#659887" rx="28" style="stroke-width:1" />
+    <g fill="#527e70" transform="matrix(1.407 0 .003 1.674 -439 -586)">
+        <rect width="211.4" height="73" x="395" y="627" rx="36.5" ry="36.5" style="fill:#d7f26b;stroke-width:3.843" />
+        <rect width="211.4" height="73" x="650" y="627" rx="36.5" ry="36.5" style="fill:#d7f26b;stroke-width:3.843" />
+        <rect width="211.4" height="73" x="906" y="627" rx="36.5" ry="36.5" style="fill:#d7f26b;stroke-width:3.843" />
+    </g>
+    <rect width="598.9" height="263.6" x="119" y="896" fill="#659887" rx="28" style="stroke-width:1" />
+    <g fill="#527e70" transform="matrix(1.407 0 .003 1.674 -439 -381)">
+        <rect width="211.4" height="73" x="395" y="627" rx="36.5" ry="36.5" style="fill:#d7f26b;stroke-width:3.843" />
+        <rect width="211.4" height="73" x="650" y="627" rx="36.5" ry="36.5" style="fill:#d7f26b;stroke-width:3.843" />
+        <rect width="211.4" height="73" x="906" y="627" rx="36.5" ry="36.5" style="fill:#d7f26b;stroke-width:3.843" />
+    </g>
+</svg>

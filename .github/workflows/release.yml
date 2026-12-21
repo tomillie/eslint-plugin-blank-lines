@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify tag commit is on master
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+            echo "Release tag commit is not reachable from origin/master."
+            exit 1
+          fi
+      - name: Verify tag matches package version
+        run: |
+          node --input-type=module -e '
+            import { readFile } from "node:fs/promises";
+            const { version } = JSON.parse(await readFile("package.json", "utf8"));
+            const expectedTag = `v${version}`;
+            if (process.env.GITHUB_REF_NAME !== expectedTag) {
+              console.error(`Tag ${process.env.GITHUB_REF_NAME} does not match package version ${version}`);
+              process.exit(1);
+            }
+          '
+
+  test:
+    needs: verify-version
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  publish:
+    needs: [verify-version, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+          registry-url: "https://registry.npmjs.org"
+      - name: Check whether npm version is already published
+        id: npm-version
+        run: |
+          node --input-type=module -e '
+            import { appendFile, readFile } from "node:fs/promises";
+            const { name, version } = JSON.parse(await readFile("package.json", "utf8"));
+            const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/${encodeURIComponent(version)}`);
+            if (response.status !== 200 && response.status !== 404) {
+              throw new Error(`npm registry lookup failed: HTTP ${response.status}`);
+            }
+            const alreadyPublished = response.status === 200;
+            console.log(alreadyPublished
+              ? `${name}@${version} is already published; skipping npm publish.`
+              : `${name}@${version} is not published yet.`);
+            await appendFile(process.env.GITHUB_OUTPUT, `already-published=${alreadyPublished}\n`);
+          '
+      - name: Publish to npm
+        if: steps.npm-version.outputs.already-published != 'true'
+        run: npm publish --provenance --access public
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,69 @@
+{
+    "name": "eslint-plugin-blank-lines",
+    "version": "0.1.0",
+    "description": "Configurable blank lines around and between code constructs",
+    "author": "tomillie",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tomillie/eslint-plugin-blank-lines.git"
+    },
+    "bugs": {
+        "url": "https://github.com/tomillie/eslint-plugin-blank-lines/issues"
+    },
+    "homepage": "https://tomillie.github.io/eslint-plugin-blank-lines/",
+    "keywords": [
+        "eslint",
+        "eslint-plugin",
+        "eslint-plugin-blank-lines",
+        "blank-lines",
+        "whitespace",
+        "formatting",
+        "code-style",
+        "javascript",
+        "linter",
+        "flat-config"
+    ],
+    "type": "module",
+    "main": "./index.js",
+    "types": "./index.d.ts",
+    "exports": {
+        ".": "./index.js",
+        "./rules/spacing": "./rules/spacing.js"
+    },
+    "files": [
+        "index.js",
+        "index.d.ts",
+        "rules/",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+    },
+    "peerDependencies": {
+        "eslint": "^10.0.0"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "axe-core": "^4.14.1",
+        "eslint": "^10.0.0",
+        "path-browserify": "^1.0.1",
+        "prismjs": "^1.30.0",
+        "vite": "^8.4.4"
+    },
+    "scripts": {
+        "lint-check": "eslint .",
+        "lint-fix": "eslint . --fix",
+        "test-plugin": "node --test tests/*.test.js",
+        "test-visualizer": "node --test visualizer/tests/*.test.js",
+        "test-visualizer-e2e": "playwright test --config visualizer/playwright.config.js",
+        "test-ci": "npm run test-plugin && npm run test-visualizer && npm run visualizer-build && npm run test-visualizer-e2e",
+        "visualizer-dev": "vite --config visualizer/vite.config.js",
+        "visualizer-build": "vite build --config visualizer/vite.config.js",
+        "visualizer-preview": "vite preview --config visualizer/vite.config.js",
+        "version-patch": "npm version patch --no-git-tag-version",
+        "release-minor": "node scripts/release-version.js minor",
+        "release-major": "node scripts/release-version.js major"
+    }
+}

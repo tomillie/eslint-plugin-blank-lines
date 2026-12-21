@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Configure eslint-plugin-blank-lines and preview the result with the real ESLint rule.">
+    <meta name="theme-color" content="#f4f5f2">
+    <title>eslint-plugin-blank-lines visualizer</title>
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+    <link rel="preload" href="./fonts/maven-pro/MavenPro-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#workspace">Skip to visualizer</a>
+    <header class="site-header">
+        <a class="wordmark" href="./" aria-label="eslint-plugin-blank-lines home">
+            <img src="./img/icon.svg" alt="" width="96" height="96">
+            <span class="wordmark-copy">
+                <strong>eslint-plugin-blank-lines</strong>
+                <span>Configure ESLint blank-line rules with a live preview.</span>
+            </span>
+        </a>
+        <a class="github-link" href="https://github.com/tomillie/eslint-plugin-blank-lines" target="_blank" rel="noreferrer">
+            GitHub
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M6 14 14 6M7 6h7v7" />
+            </svg>
+        </a>
+    </header>
+
+    <main id="workspace">
+        <section class="intro" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title"><span class="product-name">eslint-plugin-blank-lines</span> <em>visualizer</em></h1>
+                <p>Shape your spacing rules. See the difference.<br>Copy a config that’s ready for ESLint.</p>
+            </div>
+        </section>
+
+        <div class="workspace-grid">
+            <div class="controls-column">
+                <section class="panel controls-panel" aria-labelledby="controls-title">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-label">Configure</p>
+                            <h2 id="controls-title">Spacing rules</h2>
+                        </div>
+                    </div>
+                    <p class="panel-description">Choose a preset or add rules in priority order. Expand a card to edit it; Set and expanded are independent.</p>
+                    <form id="controls-form" aria-labelledby="controls-title">
+                        <div class="entry-list-toolbar">
+                            <span id="entry-count" aria-live="polite"></span>
+                            <div class="preset-field">
+                                <label class="visually-hidden" for="preset-picker">Preset</label>
+                                <div class="preset-actions">
+                                    <select id="preset-picker">
+                                        <option value="">Choose a preset…</option>
+                                        <option value="spacious">Spacious</option>
+                                        <option value="conventional">Conventional</option>
+                                        <option value="flexible">Flexible</option>
+                                        <option value="minimal">Minimal</option>
+                                        <option value="all">Add all supported</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="entry-bulk-actions">
+                            <button class="text-button" id="reset-button" type="button">Reset</button>
+                            <div class="entry-bulk-visibility" role="group" aria-label="Rule card visibility">
+                                <button class="text-button" id="expand-all-button" type="button" aria-controls="entries" disabled>Expand all</button>
+                                <button class="text-button" id="collapse-all-button" type="button" aria-controls="entries" disabled>Collapse all</button>
+                            </div>
+                        </div>
+                        <div id="entries" class="entries"></div>
+                        <button class="add-button" id="add-button" type="button">
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M10 4v12M4 10h12" />
+                            </svg>
+                            Add spacing rule
+                        </button>
+                    </form>
+                </section>
+
+                <section class="panel settings-panel" aria-labelledby="settings-title">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-label">Plugin options</p>
+                            <h2 id="settings-title">Rule settings</h2>
+                        </div>
+                    </div>
+                    <form id="settings-form" aria-labelledby="settings-title">
+                        <fieldset class="advanced-settings">
+                            <legend class="visually-hidden">Other plugin settings</legend>
+                            <div class="settings-stack">
+                                <div class="field">
+                                    <label for="severity">Severity</label>
+                                    <select id="severity" name="severity">
+                                        <option value="off">Off</option>
+                                        <option value="warn">Warning</option>
+                                        <option value="error">Error</option>
+                                    </select>
+                                </div>
+                                <div class="field test-names-field">
+                                    <label class="settings-check" for="test-names-enabled"><input id="test-names-enabled" type="checkbox"> Custom test calls</label>
+                                    <label for="test-call-names">Test call names</label>
+                                    <input id="test-call-names" name="testCallNames" type="text" value="describe, it, test" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="test-names-hint test-names-error" readonly aria-disabled="true">
+                                    <span class="field-hint" id="test-names-hint" hidden></span>
+                                    <span class="field-error" id="test-names-error"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </section>
+            </div>
+
+            <section class="panel preview-panel" aria-labelledby="preview-title">
+                <div class="panel-heading preview-heading">
+                    <div>
+                        <p class="section-label">Preview</p>
+                        <h2 id="preview-title">JavaScript samples</h2>
+                    </div>
+                </div>
+                <div class="file-tabs" role="tablist" aria-label="Preview files">
+                    <button id="tab-example" type="button" role="tab" aria-selected="true" tabindex="0" data-sample="0">example.js</button>
+                    <button id="tab-repository" type="button" role="tab" aria-selected="false" tabindex="-1" data-sample="1">repository.js</button>
+                    <button id="tab-tests" type="button" role="tab" aria-selected="false" tabindex="-1" data-sample="2">repository.test.js</button>
+                </div>
+                <div class="preview-toolbar">
+                    <div class="view-switch" role="group" aria-label="Preview mode">
+                        <button type="button" data-view="formatted" aria-pressed="true">Formatted</button>
+                        <button type="button" data-view="original" aria-pressed="false">Original</button>
+                    </div>
+                    <div class="preview-status">
+                        <span id="preview-summary" class="preview-summary" role="status" aria-live="polite"></span>
+                    </div>
+                    <label class="dash-toggle" for="show-dashes"><input id="show-dashes" type="checkbox" checked> Show dashes</label>
+                </div>
+                <div id="preview-error" class="preview-error" role="alert" tabindex="-1" hidden></div>
+                <div id="diagnostics" class="diagnostics" aria-label="Remaining lint diagnostics" hidden></div>
+                <div id="code-preview-panel" role="tabpanel" aria-labelledby="tab-example" tabindex="0">
+                    <div class="code-scroll">
+                        <pre class="code-preview"><code id="code-preview"></code></pre>
+                    </div>
+                </div>
+                <div class="preview-footer">
+                    <span><i class="legend-line added" aria-hidden="true"></i> Added blank line · ↳ range example</span>
+                    <span class="range-legend">Badges: <i class="range-badge" aria-hidden="true">1–2</i> range · <i class="range-badge" aria-hidden="true">≥ 1</i> at least · <i class="range-badge" aria-hidden="true">0–2</i> 0–2</span>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel config-panel" aria-labelledby="config-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="section-label">Export</p>
+                    <h2 id="config-title">Your flat config</h2>
+                </div>
+                <button class="copy-button" id="copy-config-button" type="button">
+                    <span class="copy-button-sparkles" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <rect x="7" y="7" width="9" height="9" rx="2" />
+                        <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                    </svg>
+                    <span class="copy-button-label" id="copy-config-label">Copy config</span>
+                </button>
+            </div>
+            <p class="panel-description">Drop this into <code>eslint.config.js</code>.</p>
+            <div class="config-scroll" tabindex="0" role="region" aria-label="Generated ESLint flat configuration">
+                <pre><code id="config-output"></code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>eslint-plugin-blank-lines by Tomillie</span>
+    </footer>
+    <span class="visually-hidden" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <script type="module" src="/src/app.js"></script>
+</body>
+
+</html>

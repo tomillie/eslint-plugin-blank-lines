@@ -1,0 +1,15 @@
+node_modules/
+
+visualizer/dist/
+visualizer/test-results/
+visualizer/playwright-report/
+visualizer/node_modules/
+
+coverage/
+test-results/
+playwright-report/
+
+.impeccable/review/
+.vscode/
+
+**/*.todo
