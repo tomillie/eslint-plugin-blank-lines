@@ -13,23 +13,32 @@ permissions:
 
 jobs:
   test:
+    name: Test (Node.js ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         node-version: ["20.19.0", "22.13.0", "24.x"]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
-      - run: npm ci
-      - run: npm run lint-check
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test-ci
-      - run: npm pack --dry-run
-      - uses: actions/upload-artifact@v7
+      - name: Install dependencies
+        run: npm ci
+      - name: Check code style
+        run: npm run lint-check
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run tests and build
+        run: npm run test-ci
+      - name: Verify package contents
+        run: npm pack --dry-run
+      - name: Upload visualizer build
+        uses: actions/upload-artifact@v7
         if: matrix.node-version == '24.x'
         with:
           name: visualizer-dist

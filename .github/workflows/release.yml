@@ -10,12 +10,14 @@ permissions:
 
 jobs:
   verify-version:
+    name: Verify release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Verify tag commit is on master
+      - name: Verify release commit is on master
         run: |
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
             echo "Release tag commit is not reachable from origin/master."
@@ -34,24 +36,28 @@ jobs:
           '
 
   test:
+    name: Run CI checks
     needs: verify-version
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
 
   publish:
+    name: Publish release
     needs: [verify-version, test]
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: "24.x"
           registry-url: "https://registry.npmjs.org"
-      - name: Check whether npm version is already published
+      - name: Check npm publication status
         id: npm-version
         run: |
           node --input-type=module -e '
@@ -67,7 +73,7 @@ jobs:
               : `${name}@${version} is not published yet.`);
             await appendFile(process.env.GITHUB_OUTPUT, `already-published=${alreadyPublished}\n`);
           '
-      - name: Publish to npm
+      - name: Publish package to npm
         if: steps.npm-version.outputs.already-published != 'true'
         run: npm publish --provenance --access public
       - name: Create GitHub release
