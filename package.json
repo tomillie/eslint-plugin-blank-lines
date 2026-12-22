@@ -1,6 +1,6 @@
 {
     "name": "eslint-plugin-blank-lines",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Configurable blank lines around and between code constructs",
     "author": "tomillie",
     "license": "MIT",
